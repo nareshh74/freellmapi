@@ -50,10 +50,16 @@ const PURE_MODULES = [
   'stream-keepalive.ts',
   'structured-output.ts',
   'tool-args.ts',
+  // Streaming tool_call delta accumulation (#2149); pure state machine over
+  // the deltas it is fed.
+  'tool-call-accumulator.ts',
   'tool-call-rescue.ts',
   // Type-only imports today; listed so they stay that way.
   'client-classifier.ts',
   'content.ts',
+  // Imported by the Google adapter and by reasoning-control.ts; a value
+  // import here would recreate the cycle the module exists to avoid.
+  'gemini-thinking.ts',
   'think-tags.ts',
 ];
 
