@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Oylik token byudjeti",
     "remaining": "qolgan",
     "used": "ishlatilgan",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Ushbu kalendar oyi boshidan beri chat so'rovlari, faqat e'lon qilingan oylik kvotasi bor modellarda. Barcha modellar birgalikda {total} ishlatdi. FreeLLMAPI'dan tashqarida provayderga yuborgan trafikingiz hisoblanmaydi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "{version} versiyasi o‘rnatishga tayyor",
     "releaseNotes": "Reliz eslatmalari",
     "tryAgain": "Qayta urinish",
-    "offline": "Internet aloqangizni tekshirib, qayta urinib ko‘ring."
+    "offline": "Internet aloqangizni tekshirib, qayta urinib ko‘ring.",
+    "storeTitle": "Yangilanishlar Microsoft Store orqali keladi",
+    "storeDetail": "O‘rnatish .exe faylidan foydalanmang. U alohida ma’lumotli ikkinchi ilovani o‘rnatadi.",
+    "openStore": "Store’ni ochish"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% ishonch",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Namuna soʻrov"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 ta kalit bepul limit sababli to'xtatildi. U {time} da qaytadi.",
+    "manyWithTime": "{count} ta kalit bepul limit sababli to'xtatildi. Ular {time} da qaytadi.",
+    "manyFirstWithTime": "{count} ta kalit bepul limit sababli to'xtatildi. Birinchisi {time} da qaytadi.",
+    "oneNoTime": "1 ta kalit bepul limit sababli to'xtatildi. U o'zi qaytadi.",
+    "manyNoTime": "{count} ta kalit bepul limit sababli to'xtatildi. Ular o'zi qaytadi.",
+    "allNoCountWithTime": "Kalitlaringiz bepul limit sababli to'xtatildi. Birinchisi {time} da qaytadi.",
+    "allNoCount": "Kalitlaringiz bepul limit sababli to'xtatildi. Ular o'zi qaytadi.",
+    "addMoreProviders": "Ko'proq provayder qo'shish",
+    "moreProvidersHint": "Ko'proq provayder, kamroq pauza demakdir.",
+    "tryAdding": "Yaxshi bepul variantlar:",
+    "keyPausedUntil": "{time} gacha pauzada",
+    "keyPaused": "Bepul limit sababli pauzada",
+    "groupPaused": "{count} ta pauzada"
   }
 }

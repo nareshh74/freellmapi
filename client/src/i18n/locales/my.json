@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "လစဉ် token ဘတ်ဂျက်",
     "remaining": "ကျန်ရှိသော",
     "used": "အသုံးပြုပြီးသော",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ဤပြက္ခဒိန်လ စတင်ချိန်မှစ၍ ချတ်တောင်းဆိုမှုများ၊ ထုတ်ပြန်ထားသော လစဉ်ခွဲတမ်းရှိသည့် မော်ဒယ်များတွင်သာ။ မော်ဒယ်အားလုံး စုစုပေါင်း {total} အသုံးပြုခဲ့သည်။ FreeLLMAPI ပြင်ပမှ ဝန်ဆောင်မှုပေးသူထံ ပို့သော အသွားအလာကို မရေတွက်ပါ။",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "ဗားရှင်း {version} ထည့်သွင်းရန် အသင့်ဖြစ်ပါပြီ",
     "releaseNotes": "ထုတ်ဝေမှု မှတ်စုများ",
     "tryAgain": "ထပ်ကြိုးစားပါ",
-    "offline": "အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။"
+    "offline": "အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
+    "storeTitle": "အပ်ဒိတ်များကို Microsoft Store မှ ရရှိပါသည်",
+    "storeDetail": "setup .exe ကို မသုံးပါနှင့်။ ၎င်းသည် ဒေတာသီးခြားရှိသော ဒုတိယအက်ပ်ကို ထည့်သွင်းပါသည်။",
+    "openStore": "Store ဖွင့်ရန်"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% ယုံကြည်",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "တောင်းဆိုမှု ဥပမာ"
+  },
+  "pausedKeys": {
+    "oneWithTime": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ကီး 1 ခု ခေတ္တရပ်ထားသည်။ {time} တွင် ပြန်လည်ရရှိမည်။",
+    "manyWithTime": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ကီး {count} ခု ခေတ္တရပ်ထားသည်။ {time} တွင် ပြန်လည်ရရှိမည်။",
+    "manyFirstWithTime": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ကီး {count} ခု ခေတ္တရပ်ထားသည်။ ပထမကီးသည် {time} တွင် ပြန်လည်ရရှိမည်။",
+    "oneNoTime": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ကီး 1 ခု ခေတ္တရပ်ထားသည်။ အလိုအလျောက် ပြန်လည်ရရှိမည်။",
+    "manyNoTime": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ကီး {count} ခု ခေတ္တရပ်ထားသည်။ အလိုအလျောက် ပြန်လည်ရရှိမည်။",
+    "allNoCountWithTime": "အခမဲ့ကန့်သတ်ချက်ကြောင့် သင့်ကီးများ ခေတ္တရပ်ထားသည်။ ပထမကီးသည် {time} တွင် ပြန်လည်ရရှိမည်။",
+    "allNoCount": "အခမဲ့ကန့်သတ်ချက်ကြောင့် သင့်ကီးများ ခေတ္တရပ်ထားသည်။ အလိုအလျောက် ပြန်လည်ရရှိမည်။",
+    "addMoreProviders": "ဝန်ဆောင်မှုပေးသူ ထပ်ထည့်ရန်",
+    "moreProvidersHint": "ဝန်ဆောင်မှုပေးသူ များလေ ခေတ္တရပ်မှု နည်းလေဖြစ်သည်။",
+    "tryAdding": "ကောင်းမွန်သော အခမဲ့ရွေးချယ်စရာများ:",
+    "keyPausedUntil": "{time} အထိ ရပ်ထားသည်",
+    "keyPaused": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ရပ်ထားသည်",
+    "groupPaused": "{count} ခု ရပ်ထားသည်"
   }
 }

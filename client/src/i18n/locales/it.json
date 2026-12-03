@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Budget mensile di token",
     "remaining": "rimanenti",
     "used": "usati",
-    "usedScopeHint": "Solo richieste di chat, dall'inizio di questo mese solare, sommate su tutti i modelli della catena attiva, endpoint personalizzati inclusi. Il traffico inviato a un provider al di fuori di FreeLLMAPI non viene conteggiato.",
+    "usedScopeHint": "Richieste di chat dall'inizio di questo mese solare, solo sui modelli con una quota mensile pubblicata. Tutti i modelli insieme hanno usato {total}. Il traffico che invii a un provider al di fuori di FreeLLMAPI non viene conteggiato.",
     "legendRemainingTitle": "Residuo / budget mensile di {name} ({platform})",
     "noPublishedQuota": "+{count} senza quota pubblicata",
     "noPublishedQuotaTitle": "Questi modelli non hanno un budget mensile di token documentato, quindi non c'è un residuo da mostrare.",
@@ -1344,7 +1344,10 @@
     "versionReady": "La versione {version} è pronta per l’installazione",
     "releaseNotes": "Note di rilascio",
     "tryAgain": "Riprova",
-    "offline": "Controlla la connessione a internet e riprova."
+    "offline": "Controlla la connessione a internet e riprova.",
+    "storeTitle": "Gli aggiornamenti arrivano dal Microsoft Store",
+    "storeDetail": "Non usare il programma di installazione .exe. Installa una seconda app con dati separati.",
+    "openStore": "Apri Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Sicuro al {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Richiesta di esempio"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 chiave è in pausa per i limiti gratuiti. Torna attiva alle {time}.",
+    "manyWithTime": "{count} chiavi sono in pausa per i limiti gratuiti. Tornano attive alle {time}.",
+    "manyFirstWithTime": "{count} chiavi sono in pausa per i limiti gratuiti. La prima torna attiva alle {time}.",
+    "oneNoTime": "1 chiave è in pausa per i limiti gratuiti. Tornerà attiva da sola.",
+    "manyNoTime": "{count} chiavi sono in pausa per i limiti gratuiti. Torneranno attive da sole.",
+    "allNoCountWithTime": "Le tue chiavi sono in pausa per i limiti gratuiti. La prima torna attiva alle {time}.",
+    "allNoCount": "Le tue chiavi sono in pausa per i limiti gratuiti. Torneranno attive da sole.",
+    "addMoreProviders": "Aggiungi altri provider",
+    "moreProvidersHint": "Più provider significano meno pause.",
+    "tryAdding": "Buone opzioni gratuite:",
+    "keyPausedUntil": "In pausa fino alle {time}",
+    "keyPaused": "In pausa per limiti gratuiti",
+    "groupPaused": "{count} in pausa"
   }
 }

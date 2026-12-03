@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Месечен бюджет за жетони",
     "remaining": "Останали",
     "used": "Употребявана",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Заявки за чат от началото на този календарен месец, само за модели с публикувана месечна квота. Всички модели заедно са използвали {total}. Трафикът, който изпращате до доставчик извън FreeLLMAPI, не се отчита.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Версия {version} е готова за инсталиране",
     "releaseNotes": "Бележки по изданието",
     "tryAgain": "Опитай отново",
-    "offline": "Проверете интернет връзката си и опитайте отново."
+    "offline": "Проверете интернет връзката си и опитайте отново.",
+    "storeTitle": "Актуализациите идват от Microsoft Store",
+    "storeDetail": "Не използвайте инсталатора .exe. Той инсталира второ приложение с отделни данни.",
+    "openStore": "Отвори Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Увереност {value}%",
     "tryServedBy": "{model} · {latency} мс",
     "exampleTitle": "Примерна заявка"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 ключ е на пауза заради безплатните лимити. Връща се в {time}.",
+    "manyWithTime": "{count} ключа са на пауза заради безплатните лимити. Връщат се в {time}.",
+    "manyFirstWithTime": "{count} ключа са на пауза заради безплатните лимити. Първият се връща в {time}.",
+    "oneNoTime": "1 ключ е на пауза заради безплатните лимити. Ще се върне сам.",
+    "manyNoTime": "{count} ключа са на пауза заради безплатните лимити. Ще се върнат сами.",
+    "allNoCountWithTime": "Ключовете ви са на пауза заради безплатните лимити. Първият се връща в {time}.",
+    "allNoCount": "Ключовете ви са на пауза заради безплатните лимити. Ще се върнат сами.",
+    "addMoreProviders": "Добавете още доставчици",
+    "moreProvidersHint": "Повече доставчици означават по-малко паузи.",
+    "tryAdding": "Добри безплатни опции:",
+    "keyPausedUntil": "На пауза до {time}",
+    "keyPaused": "На пауза (лимити)",
+    "groupPaused": "{count} на пауза"
   }
 }

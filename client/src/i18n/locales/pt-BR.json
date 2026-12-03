@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Orçamento mensal de tokens",
     "remaining": "restante",
     "used": "usados",
-    "usedScopeHint": "Somente requisições de chat, desde o início deste mês civil, somadas em todos os modelos da cadeia ativa, incluindo endpoints personalizados. O tráfego enviado a um provedor fora do FreeLLMAPI não é contado.",
+    "usedScopeHint": "Solicitações de chat desde o início deste mês do calendário, apenas em modelos com cota mensal publicada. Todos os modelos juntos usaram {total}. O tráfego que você envia a um provedor fora do FreeLLMAPI não é contado.",
     "legendRemainingTitle": "Restante / orçamento mensal de {name} ({platform})",
     "noPublishedQuota": "+{count} sem cota publicada",
     "noPublishedQuotaTitle": "Esses modelos não têm orçamento mensal de tokens documentado, então não há restante a exibir.",
@@ -1344,7 +1344,10 @@
     "versionReady": "A versão {version} está pronta para instalar",
     "releaseNotes": "Notas da versão",
     "tryAgain": "Tentar novamente",
-    "offline": "Verifique sua conexão com a internet e tente novamente."
+    "offline": "Verifique sua conexão com a internet e tente novamente.",
+    "storeTitle": "As atualizações vêm da Microsoft Store",
+    "storeDetail": "Não use o instalador .exe. Ele instala um segundo app com dados separados.",
+    "openStore": "Abrir Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% de confiança",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Exemplo de requisição"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 chave está pausada pelos limites gratuitos. Ela volta às {time}.",
+    "manyWithTime": "{count} chaves estão pausadas pelos limites gratuitos. Elas voltam às {time}.",
+    "manyFirstWithTime": "{count} chaves estão pausadas pelos limites gratuitos. A primeira volta às {time}.",
+    "oneNoTime": "1 chave está pausada pelos limites gratuitos. Ela volta sozinha.",
+    "manyNoTime": "{count} chaves estão pausadas pelos limites gratuitos. Elas voltam sozinhas.",
+    "allNoCountWithTime": "Suas chaves estão pausadas pelos limites gratuitos. A primeira volta às {time}.",
+    "allNoCount": "Suas chaves estão pausadas pelos limites gratuitos. Elas voltam sozinhas.",
+    "addMoreProviders": "Adicionar mais provedores",
+    "moreProvidersHint": "Mais provedores significam menos pausas.",
+    "tryAdding": "Boas opções gratuitas:",
+    "keyPausedUntil": "Pausada até {time}",
+    "keyPaused": "Pausada por limites gratuitos",
+    "groupPaused": "{count} pausadas"
   }
 }

@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Oṣooṣu àmi isuna",
     "remaining": "ti o ku",
     "used": "lo",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Àwọn ìbéèrè ìbánisọ̀rọ̀ láti ìbẹ̀rẹ̀ oṣù kàlẹ́ńdà yìí, lórí àwọn àwòṣe tí ó ní ìpín oṣooṣù tí a tẹ̀ jáde nìkan. Gbogbo àwòṣe papọ̀ lo {total}. A kò ka ìrìnàjò tí o fi ránṣẹ́ sí olùpèsè ní ìta FreeLLMAPI.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Ẹ̀yà {version} ti ṣetán láti fi sí i",
     "releaseNotes": "Àkọsílẹ̀ ìtújáde",
     "tryAgain": "Gbìyànjú lẹ́ẹ̀kan sí i",
-    "offline": "Ṣàyẹ̀wò ìsopọ̀ íńtánẹ́ẹ̀tì rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i."
+    "offline": "Ṣàyẹ̀wò ìsopọ̀ íńtánẹ́ẹ̀tì rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.",
+    "storeTitle": "Àwọn àtúnṣe ń wá láti Microsoft Store",
+    "storeDetail": "Má ṣe lo setup .exe. Ó ń fi app kejì sí pẹ̀lú dátà tó yàtọ̀.",
+    "openStore": "Ṣí Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Ó dá a lójú {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Àpẹẹrẹ ìbéèrè"
+  },
+  "pausedKeys": {
+    "oneWithTime": "Bọtini 1 ti duro fun igba diẹ nitori opin ọfẹ. Yóò padà ní {time}.",
+    "manyWithTime": "Àwọn bọtini {count} ti duro fun igba diẹ nitori opin ọfẹ. Wọ́n á padà ní {time}.",
+    "manyFirstWithTime": "Àwọn bọtini {count} ti duro fun igba diẹ nitori opin ọfẹ. Àkọ́kọ́ yóò padà ní {time}.",
+    "oneNoTime": "Bọtini 1 ti duro fun igba diẹ nitori opin ọfẹ. Yóò padà fúnra rẹ̀.",
+    "manyNoTime": "Àwọn bọtini {count} ti duro fun igba diẹ nitori opin ọfẹ. Wọ́n á padà fúnra wọn.",
+    "allNoCountWithTime": "Àwọn bọtini rẹ ti duro fun igba diẹ nitori opin ọfẹ. Àkọ́kọ́ yóò padà ní {time}.",
+    "allNoCount": "Àwọn bọtini rẹ ti duro fun igba diẹ nitori opin ọfẹ. Wọ́n á padà fúnra wọn.",
+    "addMoreProviders": "Fi àwọn olùpèsè kún",
+    "moreProvidersHint": "Olùpèsè púpọ̀ túmọ̀ sí ìdádúró díẹ̀.",
+    "tryAdding": "Àwọn àṣàyàn ọfẹ́ tó dára:",
+    "keyPausedUntil": "Dúró títí {time}",
+    "keyPaused": "Dúró nitori opin ọfẹ",
+    "groupPaused": "{count} dúró"
   }
 }

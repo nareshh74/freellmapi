@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Miesięczny budżet tokenów",
     "remaining": "pozostałe",
     "used": "używany",
-    "usedScopeHint": "Tylko żądania czatu od początku bieżącego miesiąca kalendarzowego, zsumowane dla wszystkich modeli w aktywnym łańcuchu — łącznie z własnymi endpointami. Ruch wysyłany do dostawcy z pominięciem FreeLLMAPI nie jest liczony.",
+    "usedScopeHint": "Żądania czatu od początku tego miesiąca kalendarzowego, tylko dla modeli z opublikowanym miesięcznym limitem. Wszystkie modele razem zużyły {total}. Ruch wysyłany do dostawcy poza FreeLLMAPI nie jest liczony.",
     "legendRemainingTitle": "Pozostało / budżet miesięczny dla {name} ({platform})",
     "noPublishedQuota": "+{count} bez opublikowanego limitu",
     "noPublishedQuotaTitle": "Te modele nie mają udokumentowanego miesięcznego budżetu tokenów, więc nie ma czego pokazać jako pozostałe.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Wersja {version} jest gotowa do instalacji",
     "releaseNotes": "Informacje o wydaniu",
     "tryAgain": "Spróbuj ponownie",
-    "offline": "Sprawdź połączenie z internetem i spróbuj ponownie."
+    "offline": "Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "storeTitle": "Aktualizacje przychodzą ze sklepu Microsoft Store",
+    "storeDetail": "Nie używaj instalatora .exe. Instaluje on drugą aplikację z osobnymi danymi.",
+    "openStore": "Otwórz Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Pewność: {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Przykładowe żądanie"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 klucz jest wstrzymany przez darmowe limity. Wróci o {time}.",
+    "manyWithTime": "{count} kluczy jest wstrzymanych przez darmowe limity. Wrócą o {time}.",
+    "manyFirstWithTime": "{count} kluczy jest wstrzymanych przez darmowe limity. Pierwszy wróci o {time}.",
+    "oneNoTime": "1 klucz jest wstrzymany przez darmowe limity. Wróci samoczynnie.",
+    "manyNoTime": "{count} kluczy jest wstrzymanych przez darmowe limity. Wrócą samoczynnie.",
+    "allNoCountWithTime": "Twoje klucze są wstrzymane przez darmowe limity. Pierwszy wróci o {time}.",
+    "allNoCount": "Twoje klucze są wstrzymane przez darmowe limity. Wrócą samoczynnie.",
+    "addMoreProviders": "Dodaj więcej dostawców",
+    "moreProvidersHint": "Więcej dostawców oznacza mniej przerw.",
+    "tryAdding": "Dobre darmowe opcje:",
+    "keyPausedUntil": "Wstrzymany do {time}",
+    "keyPaused": "Wstrzymany przez limity",
+    "groupPaused": "{count} wstrzymane"
   }
 }

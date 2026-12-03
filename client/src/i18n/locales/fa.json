@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "بودجه نمادین ماهانه",
     "remaining": "باقی مانده است",
     "used": "استفاده می شود",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "درخواست‌های گفتگو از ابتدای این ماه تقویمی، فقط روی مدل‌هایی که سهمیه ماهانه منتشرشده دارند. همه مدل‌ها روی هم {total} مصرف کرده‌اند. ترافیکی که خارج از FreeLLMAPI به یک ارائه‌دهنده می‌فرستید شمرده نمی‌شود.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "نسخهٔ {version} آمادهٔ نصب است",
     "releaseNotes": "یادداشت‌های انتشار",
     "tryAgain": "دوباره تلاش کنید",
-    "offline": "اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید."
+    "offline": "اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.",
+    "storeTitle": "به‌روزرسانی‌ها از Microsoft Store می‌آیند",
+    "storeDetail": "از فایل نصب ‎.exe استفاده نکنید. این فایل برنامهٔ دومی با داده‌های جدا نصب می‌کند.",
+    "openStore": "باز کردن Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% اطمینان",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "نمونه درخواست"
+  },
+  "pausedKeys": {
+    "oneWithTime": "۱ کلید به دلیل محدودیت رایگان متوقف شده است. ساعت {time} برمی‌گردد.",
+    "manyWithTime": "{count} کلید به دلیل محدودیت رایگان متوقف شده‌اند. ساعت {time} برمی‌گردند.",
+    "manyFirstWithTime": "{count} کلید به دلیل محدودیت رایگان متوقف شده‌اند. اولی ساعت {time} برمی‌گردد.",
+    "oneNoTime": "۱ کلید به دلیل محدودیت رایگان متوقف شده است. به صورت خودکار برمی‌گردد.",
+    "manyNoTime": "{count} کلید به دلیل محدودیت رایگان متوقف شده‌اند. به صورت خودکار برمی‌گردند.",
+    "allNoCountWithTime": "کلیدهای شما به دلیل محدودیت رایگان متوقف شده‌اند. اولی ساعت {time} برمی‌گردد.",
+    "allNoCount": "کلیدهای شما به دلیل محدودیت رایگان متوقف شده‌اند. به صورت خودکار برمی‌گردند.",
+    "addMoreProviders": "افزودن ارائه‌دهندگان بیشتر",
+    "moreProvidersHint": "ارائه‌دهندگان بیشتر یعنی توقف کمتر.",
+    "tryAdding": "گزینه‌های رایگان خوب:",
+    "keyPausedUntil": "متوقف تا {time}",
+    "keyPaused": "متوقف به دلیل محدودیت رایگان",
+    "groupPaused": "{count} متوقف"
   }
 }

@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ថវិកាតូខិនប្រចាំខែ",
     "remaining": "នៅសល់",
     "used": "បានប្រើ",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "សំណើជជែកតាំងពីដើមខែប្រតិទិននេះ តែលើម៉ូដែលដែលមានកូតាប្រចាំខែដែលបានផ្សព្វផ្សាយប៉ុណ្ណោះ។ ម៉ូដែលទាំងអស់រួមគ្នាបានប្រើ {total}។ ចរាចរណ៍ដែលអ្នកផ្ញើទៅអ្នកផ្ដល់សេវាក្រៅ FreeLLMAPI មិនត្រូវបានរាប់ទេ។",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "កំណែ {version} រួចរាល់សម្រាប់ដំឡើង",
     "releaseNotes": "កំណត់ចំណាំការចេញផ្សាយ",
     "tryAgain": "ព្យាយាមម្ដងទៀត",
-    "offline": "សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។"
+    "offline": "សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។",
+    "storeTitle": "ការអាប់ដេតមកពី Microsoft Store",
+    "storeDetail": "កុំប្រើ setup .exe។ វាដំឡើងកម្មវិធីទីពីរដែលមានទិន្នន័យដាច់ដោយឡែក។",
+    "openStore": "បើក Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "ទំនុកចិត្ត {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "ឧទាហរណ៍សំណើ"
+  },
+  "pausedKeys": {
+    "oneWithTime": "កូនសោ 1 ត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ វានឹងត្រឡប់មកវិញនៅម៉ោង {time}។",
+    "manyWithTime": "កូនសោ {count} ត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ ពួកវានឹងត្រឡប់មកវិញនៅម៉ោង {time}។",
+    "manyFirstWithTime": "កូនសោ {count} ត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ កូនសោដំបូងនឹងត្រឡប់មកវិញនៅម៉ោង {time}។",
+    "oneNoTime": "កូនសោ 1 ត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ វានឹងត្រឡប់មកវិញដោយស្វ័យប្រវត្តិ។",
+    "manyNoTime": "កូនសោ {count} ត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ ពួកវានឹងត្រឡប់មកវិញដោយស្វ័យប្រវត្តិ។",
+    "allNoCountWithTime": "កូនសោរបស់អ្នកត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ កូនសោដំបូងនឹងត្រឡប់មកវិញនៅម៉ោង {time}។",
+    "allNoCount": "កូនសោរបស់អ្នកត្រូវបានផ្អាកដោយកម្រិតឥតគិតថ្លៃ។ ពួកវានឹងត្រឡប់មកវិញដោយស្វ័យប្រវត្តិ។",
+    "addMoreProviders": "បន្ថែមអ្នកផ្តល់សេវា",
+    "moreProvidersHint": "អ្នកផ្តល់សេវាកាន់តែច្រើន ការផ្អាកកាន់តែតិច។",
+    "tryAdding": "ជម្រើសឥតគិតថ្លៃល្អៗ:",
+    "keyPausedUntil": "ផ្អាកដល់ម៉ោង {time}",
+    "keyPaused": "ផ្អាកដោយកម្រិតឥតគិតថ្លៃ",
+    "groupPaused": "ផ្អាក {count}"
   }
 }

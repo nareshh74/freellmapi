@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "תקציב טוקנים חודשי",
     "remaining": "נותרו",
     "used": "משומש",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "בקשות צ'אט מתחילת החודש הקלנדרי הנוכחי, רק במודלים עם מכסה חודשית שפורסמה. כל המודלים יחד השתמשו ב-{total}. תעבורה שאתם שולחים לספק מחוץ ל-FreeLLMAPI אינה נספרת.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "גרסה {version} מוכנה להתקנה",
     "releaseNotes": "הערות גרסה",
     "tryAgain": "נסו שוב",
-    "offline": "בדקו את החיבור לאינטרנט ונסו שוב."
+    "offline": "בדקו את החיבור לאינטרנט ונסו שוב.",
+    "storeTitle": "העדכונים מגיעים מ-Microsoft Store",
+    "storeDetail": "אל תשתמשו בקובץ ההתקנה ‎.exe. הוא מתקין אפליקציה שנייה עם נתונים נפרדים.",
+    "openStore": "פתיחת Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "ביטחון של {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "בקשה לדוגמה"
+  },
+  "pausedKeys": {
+    "oneWithTime": "מפתח אחד מושהה בגלל מגבלות חינמיות. הוא חוזר בשעה {time}.",
+    "manyWithTime": "{count} מפתחות מושהים בגלל מגבלות חינמיות. הם חוזרים בשעה {time}.",
+    "manyFirstWithTime": "{count} מפתחות מושהים בגלל מגבלות חינמיות. הראשון חוזר בשעה {time}.",
+    "oneNoTime": "מפתח אחד מושהה בגלל מגבלות חינמיות. הוא יחזור מעצמו.",
+    "manyNoTime": "{count} מפתחות מושהים בגלל מגבלות חינמיות. הם יחזרו מעצמם.",
+    "allNoCountWithTime": "המפתחות שלך מושהים בגלל מגבלות חינמיות. הראשון חוזר בשעה {time}.",
+    "allNoCount": "המפתחות שלך מושהים בגלל מגבלות חינמיות. הם יחזרו מעצמם.",
+    "addMoreProviders": "הוסף עוד ספקים",
+    "moreProvidersHint": "יותר ספקים פירושם פחות השהיות.",
+    "tryAdding": "אפשרויות חינמיות טובות:",
+    "keyPausedUntil": "מושהה עד {time}",
+    "keyPaused": "מושהה בגלל מגבלות חינמיות",
+    "groupPaused": "{count} מושהים"
   }
 }

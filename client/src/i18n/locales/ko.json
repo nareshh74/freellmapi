@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "월간 토큰 예산",
     "remaining": "남은",
     "used": "사용됨",
-    "usedScopeHint": "이번 달(달력 기준) 시작 이후의 채팅 요청만, 활성 체인의 모든 모델(사용자 지정 엔드포인트 포함)에 대해 합산한 값입니다. FreeLLMAPI를 거치지 않고 제공자에 직접 보낸 트래픽은 포함되지 않습니다.",
+    "usedScopeHint": "이번 달력상 월 초부터의 채팅 요청으로, 월간 할당량이 공개된 모델만 집계합니다. 모든 모델을 합하면 {total}를 사용했습니다. FreeLLMAPI를 거치지 않고 제공업체로 보낸 트래픽은 포함되지 않습니다.",
     "legendRemainingTitle": "{name}({platform})의 남은 양 / 월 예산",
     "noPublishedQuota": "공개 할당량이 없는 모델 {count}개",
     "noPublishedQuotaTitle": "이 모델들은 공개된 월 토큰 예산이 없어 남은 양을 표시할 수 없습니다.",
@@ -1344,7 +1344,10 @@
     "versionReady": "버전 {version}을(를) 설치할 준비가 되었습니다",
     "releaseNotes": "릴리스 노트",
     "tryAgain": "다시 시도",
-    "offline": "인터넷 연결을 확인한 후 다시 시도하세요."
+    "offline": "인터넷 연결을 확인한 후 다시 시도하세요.",
+    "storeTitle": "업데이트는 Microsoft Store에서 제공됩니다",
+    "storeDetail": "설치 .exe를 사용하지 마세요. 데이터가 분리된 두 번째 앱이 설치됩니다.",
+    "openStore": "Store 열기"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "확신도 {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "요청 예시"
+  },
+  "pausedKeys": {
+    "oneWithTime": "키 1개가 무료 한도로 일시 중지되었습니다. {time}에 다시 사용할 수 있습니다.",
+    "manyWithTime": "키 {count}개가 무료 한도로 일시 중지되었습니다. {time}에 다시 사용할 수 있습니다.",
+    "manyFirstWithTime": "키 {count}개가 무료 한도로 일시 중지되었습니다. 첫 번째 키는 {time}에 다시 사용할 수 있습니다.",
+    "oneNoTime": "키 1개가 무료 한도로 일시 중지되었습니다. 자동으로 복구됩니다.",
+    "manyNoTime": "키 {count}개가 무료 한도로 일시 중지되었습니다. 자동으로 복구됩니다.",
+    "allNoCountWithTime": "키가 무료 한도로 일시 중지되었습니다. 첫 번째 키는 {time}에 다시 사용할 수 있습니다.",
+    "allNoCount": "키가 무료 한도로 일시 중지되었습니다. 자동으로 복구됩니다.",
+    "addMoreProviders": "제공업체 더 추가",
+    "moreProvidersHint": "제공업체가 많을수록 일시 중지가 줄어듭니다.",
+    "tryAdding": "추천 무료 옵션:",
+    "keyPausedUntil": "{time}까지 일시 중지",
+    "keyPaused": "무료 한도로 일시 중지됨",
+    "groupPaused": "{count}개 일시 중지"
   }
 }

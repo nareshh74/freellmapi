@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Mėnesinis žetonų biudžetas",
     "remaining": "Išlikimas",
     "used": "Naudota",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Pokalbių užklausos nuo šio kalendorinio mėnesio pradžios, tik modeliams su paskelbta mėnesio kvota. Visi modeliai kartu sunaudojo {total}. Srautas, kurį siunčiate tiekėjui ne per FreeLLMAPI, neskaičiuojamas.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Versija {version} paruošta įdiegti",
     "releaseNotes": "Leidimo pastabos",
     "tryAgain": "Bandyti dar kartą",
-    "offline": "Patikrinkite interneto ryšį ir bandykite dar kartą."
+    "offline": "Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    "storeTitle": "Naujinimai gaunami iš Microsoft Store",
+    "storeDetail": "Nenaudokite diegimo .exe failo. Jis įdiegia antrą programą su atskirais duomenimis.",
+    "openStore": "Atidaryti Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Tikrumas {value} %",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Užklausos pavyzdys"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 raktas pristabdytas dėl nemokamų limitų. Jis grįš {time}.",
+    "manyWithTime": "{count} raktai pristabdyti dėl nemokamų limitų. Jie grįš {time}.",
+    "manyFirstWithTime": "{count} raktai pristabdyti dėl nemokamų limitų. Pirmasis grįš {time}.",
+    "oneNoTime": "1 raktas pristabdytas dėl nemokamų limitų. Jis grįš pats.",
+    "manyNoTime": "{count} raktai pristabdyti dėl nemokamų limitų. Jie grįš patys.",
+    "allNoCountWithTime": "Jūsų raktai pristabdyti dėl nemokamų limitų. Pirmasis grįš {time}.",
+    "allNoCount": "Jūsų raktai pristabdyti dėl nemokamų limitų. Jie grįš patys.",
+    "addMoreProviders": "Pridėti daugiau tiekėjų",
+    "moreProvidersHint": "Daugiau tiekėjų reiškia mažiau pauzių.",
+    "tryAdding": "Geros nemokamos parinktys:",
+    "keyPausedUntil": "Pristabdyta iki {time}",
+    "keyPaused": "Pristabdyta dėl limitų",
+    "groupPaused": "{count} pristabdyta"
   }
 }

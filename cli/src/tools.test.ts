@@ -3,7 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { tools } from './tools.js';
-import { renderFile } from './config-files.js';
+import { applyGeneratedFiles, renderFile } from './config-files.js';
 import type { GenerateContext } from './types.js';
 
 // Pinning ctx.detectedClient is not enough: tools.ts falls back to a live
@@ -164,7 +164,7 @@ describe('tool generators', () => {
   it('writes named Codex profiles as [profiles.NAME] inside config.toml', () => {
     const generation = tools.find(tool => tool.id === 'codex')!
       .generate({ ...context, profile: 'work' });
-    expect(generation.files).toHaveLength(1);
+    expect(generation.files).toHaveLength(2);
     const file = generation.files[0];
     // Codex only reads ~/.codex/config.toml; per-profile files are ignored.
     expect(asPosix(file.path)).toBe('/home/tester/.codex/config.toml');
@@ -176,6 +176,45 @@ describe('tool generators', () => {
     expect(file.content!.split('\n').findIndex(line => line.startsWith('model =')))
       .toBeGreaterThan(file.content!.split('\n').indexOf('[profiles.work]'));
     expect(generation.notes.join('\n')).toContain('codex --profile work');
+  });
+
+  it('stores the Codex key in ~/.codex/.env so env_key resolves without an export', () => {
+    // Without this file Codex (CLI, IDE and the ChatGPT desktop app) fails with
+    // "Missing environment variable: `FREELLMAPI_API_KEY`".
+    const [config, env] = tools.find(tool => tool.id === 'codex')!.generate(context).files;
+    expect(config.content).toContain('env_key = "FREELLMAPI_API_KEY"');
+    expect(config.content).not.toContain('freellmapi-test-key');
+    expect({ ...env, path: asPosix(env.path) }).toEqual({
+      path: '/home/tester/.codex/.env',
+      format: 'env',
+      sensitive: true,
+      content: 'FREELLMAPI_API_KEY=freellmapi-test-key\n',
+    });
+  });
+
+  it('writes Codex config.toml and .env under $CODEX_HOME when set', () => {
+    const codexHome = path.join(os.tmpdir(), 'codex-home');
+    const generation = tools.find(tool => tool.id === 'codex')!.generate({ ...context, codexHome });
+    expect(generation.files.map(file => file.path)).toEqual([
+      path.join(codexHome, 'config.toml'),
+      path.join(codexHome, '.env'),
+    ]);
+    expect(generation.notes.join('\n')).toContain(path.join(codexHome, '.env'));
+  });
+
+  it('keeps other .env lines, writes 0600 and replaces the Codex key on re-run', () => {
+    const codexHome = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-codex-'));
+    try {
+      const envPath = path.join(codexHome, '.env');
+      fs.writeFileSync(envPath, '# mine\nOTHER=keep\nFREELLMAPI_API_KEY=old\n', { mode: 0o644 });
+      const codex = tools.find(tool => tool.id === 'codex')!;
+      applyGeneratedFiles(codex.generate({ ...context, codexHome }).files, false);
+      applyGeneratedFiles(codex.generate({ ...context, codexHome, apiKey: 'new-key' }).files, false);
+      expect(fs.readFileSync(envPath, 'utf8')).toBe('# mine\nOTHER=keep\nFREELLMAPI_API_KEY=new-key\n');
+      if (process.platform !== 'win32') expect(fs.statSync(envPath).mode & 0o777).toBe(0o600);
+    } finally {
+      fs.rmSync(codexHome, { recursive: true, force: true });
+    }
   });
 
   it('generates Cline current provider settings with repeatable selection', () => {
@@ -307,19 +346,22 @@ describe('tool generators', () => {
     }
   });
 
-  it('stores the OpenCode key in auth.json, not as an env placeholder in the config', () => {
+  it('stores the OpenCode key as a literal in the config and in auth.json, never as an env placeholder', () => {
     // An `{env:FREELLMAPI_API_KEY}` placeholder only works when the process
     // making the request inherits the variable; unset, it resolves to an empty
-    // key that also overrides a key stored with `/connect`. The key belongs in
-    // OpenCode's credential store instead.
+    // key that also overrides a key stored with `/connect`. OpenCode 2.4+ no
+    // longer reads auth.json for a custom provider, so the key must also be a
+    // literal provider option (read by every version); auth.json stays for
+    // older versions and `/connect`.
     const { files } = tools.find(tool => tool.id === 'opencode')!.generate(context);
     const [config, auth] = files;
     expect(asPosix(config.path)).toBe('/home/tester/.config/opencode/opencode.json');
     expect(asPosix(auth.path)).toBe('/home/tester/.local/share/opencode/auth.json');
     expect(auth.sensitive).toBe(true);
     expect(auth.value).toEqual({ freellmapi: { type: 'api', key: 'freellmapi-test-key' } });
-    expect(config.sensitive).toBeFalsy();
-    expect(JSON.stringify(config.value)).not.toContain('freellmapi-test-key');
+    expect(config.sensitive).toBe(true);
+    expect((config.value as any).provider.freellmapi.options.apiKey).toBe('freellmapi-test-key');
+    expect(JSON.stringify(config.value)).not.toContain('{env:');
 
     // Re-running over a config an older CLI wrote retires the placeholder and
     // leaves the user's other providers and settings alone.
@@ -333,7 +375,7 @@ describe('tool generators', () => {
     const merged = JSON.parse(renderFile(config, previous));
     expect(merged.theme).toBe('dark');
     expect(merged.provider.other.options.apiKey).toBe('keep-me');
-    expect(merged.provider.freellmapi.options).toEqual({ baseURL: 'http://localhost:3000/v1' });
+    expect(merged.provider.freellmapi.options).toEqual({ baseURL: 'http://localhost:3000/v1', apiKey: 'freellmapi-test-key' });
 
     // auth.json is shared with every provider OpenCode has credentials for.
     const existingAuth = JSON.stringify({ anthropic: { type: 'oauth', refresh: 'r' } });

@@ -20,6 +20,7 @@ import { resolveTaskType } from '../lib/task-type.js';
 import { repairToolArguments, toolSchemaMap } from '../lib/tool-args.js';
 import { invalidToolArgumentsError, invalidToolCallReasons, isToolArgumentValidationEnabled } from '../lib/tool-validate.js';
 import { rescueInlineToolCalls, startsWithDialectMarker, couldBecomeDialectMarker, containsDialectMarker, startsWithJsonToolCallShape, couldBecomeJsonToolCallShape, indexOfDialectMarker, partialDialectMarkerTail } from '../lib/tool-call-rescue.js';
+import { ToolCallAccumulator, type ToolCallAcc } from '../lib/tool-call-accumulator.js';
 import { sanitizeProviderErrorMessage } from '../lib/error-redaction.js';
 import { convertDocumentBlock, documentRejectionMessage } from '../lib/anthropic-documents.js';
 import { isClientAbortError, newClientAbortError, newHedgeAbortError, isUpstreamClassificationOutput } from '../lib/error-classify.js';
@@ -250,7 +251,13 @@ function withSafeguardResults(value: unknown): { safeguard_results?: unknown } {
 }
 
 function sendError(res: Response, status: number, errorType: string, message: string): void {
-  res.status(status).json({ type: 'error', error: { type: errorType, message } });
+  const payload = { type: 'error', error: { type: errorType, message } };
+  if (res.headersSent) {
+    try { writeSse(res, 'error', payload); } catch { /* socket gone */ }
+    try { if (!res.writableEnded) res.end(); } catch { /* socket gone */ }
+    return;
+  }
+  res.status(status).json(payload);
 }
 
 // The shared exhaustion body's `type` strings are chosen to be valid on the
@@ -272,19 +279,27 @@ function anthropicErrorType(body: ExhaustionBody): string {
 // type/message and stamping the matching Retry-After header. Extra keys on the
 // error object are ignored by Anthropic SDKs, so this stays wire-compatible.
 function sendExhaustion(res: Response, body: ExhaustionBody): void {
-  setExhaustionHeaders(res, body);
-  res.status(body.status).json({
+  const payload = {
     type: 'error',
     error: {
       type: anthropicErrorType(body),
       message: body.message,
       ...(body.code ? { code: body.code } : {}),
       ...(body.retryAtMs != null ? { retryAtMs: body.retryAtMs } : {}),
+      ...(body.pausedKeyCount != null ? { pausedKeyCount: body.pausedKeyCount } : {}),
+      ...(body.allReturnSameMinute != null ? { allReturnSameMinute: body.allReturnSameMinute } : {}),
       // Same additive block-cause fields the OpenAI-shaped surfaces carry.
       ...(body.cause ? { cause: body.cause } : {}),
       ...(body.causeDetail ? { cause_detail: body.causeDetail } : {}),
     },
-  });
+  };
+  if (res.headersSent) {
+    try { writeSse(res, 'error', payload); } catch { /* socket gone */ }
+    try { if (!res.writableEnded) res.end(); } catch { /* socket gone */ }
+    return;
+  }
+  setExhaustionHeaders(res, body);
+  res.status(body.status).json(payload);
 }
 
 function newMessageId(): string {
@@ -855,13 +870,44 @@ export async function handleMessages(req: Request, res: Response): Promise<void>
   // `let`: abortInFlight aborts only the in-flight attempt and replaces the
   // controller, so a silent-window failover gets a fresh signal (#1960).
   let hedgeAbort = new AbortController();
+  let stopKeepalive = () => {};
   res.on('close', () => {
+    stopKeepalive();
     if (!res.writableEnded) {
       clientGone = true;
       clientAbort.abort(newClientAbortError());
     }
   });
 
+  // Request-scoped pre-content SSE keep-alive (#1642, #2217): started BEFORE
+  // decision routing so slow pre-routing waits are covered too. Flushes early
+  // 200 SSE headers and emits Anthropic's native `ping` event until
+  // `message_start` commits, without blocking failover before content starts.
+  let requestSettled = false;
+  let contentCommitted = false;
+  let sseHeadersFlushed = false;
+  const flushEarlySseHeaders = () => {
+    if (sseHeadersFlushed || res.headersSent) {
+      sseHeadersFlushed = true;
+      return;
+    }
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    sseHeadersFlushed = true;
+  };
+  if (stream) {
+    stopKeepalive = startStreamKeepalive(
+      streamKeepaliveMs(),
+      () => requestSettled || contentCommitted || clientGone || res.writableEnded || res.destroyed,
+      () => {
+        flushEarlySseHeaders();
+        writeSse(res, 'ping', { type: 'ping' });
+      },
+    );
+  }
+
+  try {
   // Decision routing (#1354): with the 'decision' strategy on, a decision
   // model picks which preset (Smartest / Fastest / Balanced / Most reliable)
   // this turn routes with. Skipped when the client pinned a model or the
@@ -896,6 +942,7 @@ export async function handleMessages(req: Request, res: Response): Promise<void>
           await streamCompletion(res, route, messages, routeOptions, {
             start, attempt, attemptLog, clientGone: () => clientGone, requestedModel, estimatedInputTokens, tools, pinnedModelId,
             sessionId, sessionMessages, pinned: resolved.pinned, stickyScope, strategyKey, disarmHedge: dispatchCtx.disarmHedge, state, clientMaxTokens,
+            onCommit: () => { contentCommitted = true; stopKeepalive(); },
           });
           return 'done';
         } catch (err: any) {
@@ -1016,6 +1063,21 @@ export async function handleMessages(req: Request, res: Response): Promise<void>
       sendExhaustion(res, exhaustion);
     },
   });
+  } catch (err: any) {
+    if (stream && (sseHeadersFlushed || res.headersSent) && !res.writableEnded && !clientGone) {
+      console.error('[Anthropic] Unexpected error after SSE headers flushed:', err);
+      const message = (process.env.NODE_ENV ?? 'development') === 'production'
+        ? 'Internal server error'
+        : sanitizeProviderErrorMessage(err?.message ?? 'Internal server error');
+      try { writeSse(res, 'error', { type: 'error', error: { type: 'api_error', message } }); } catch { /* socket gone */ }
+      try { if (!res.writableEnded) res.end(); } catch { /* socket gone */ }
+      return;
+    }
+    throw err;
+  } finally {
+    requestSettled = true;
+    stopKeepalive();
+  }
 }
 
 // Thrown by streamCompletion once the SSE response is underway, so the outer
@@ -1046,6 +1108,8 @@ interface StreamCtx {
   state: FallbackState;
   /** max_tokens as the client sent it; undefined when it sent none (#2163). */
   clientMaxTokens?: number;
+  /** Stop the pre-content keep-alive interval the moment message_start commits. */
+  onCommit?: () => void;
 }
 
 // Consume the provider's OpenAI-style stream and re-emit it as the Anthropic
@@ -1074,7 +1138,10 @@ async function streamCompletion(
   // message_delta.delta verbatim (#2011 moved them into `delta`).
   let upstreamSafeguardResults: unknown;
   let sawSafeguardResults = false;
-  const toolAcc = new Map<number, { id?: string; name: string; args: string; thought_signature?: string }>();
+  // #2241: ToolCallAccumulator routes each tool_call entry (missing, repeated
+  // or garbage index; several complete calls packed into one delta).
+  const toolAcc = new ToolCallAccumulator();
+  const thoughtSignatures = new Map<ToolCallAcc, string>();
 
   // Inline-dialect hold window (#231): the first text is held until it either
   // matches a tool-call dialect marker (held to the end and rescued into
@@ -1096,6 +1163,7 @@ async function streamCompletion(
 
   const ensureMessageStart = () => {
     if (messageStarted) return;
+    ctx.onCommit?.();
     sendSseHeaders();
     // Committed: the answer is on its way, so the retry budget must no longer
     // cancel this attempt (it could not fail over now anyway).
@@ -1111,36 +1179,14 @@ async function streamCompletion(
     messageStarted = true;
   };
 
-  // Send the SSE headers once. Split out of ensureMessageStart so the
-  // #1642 keep-alive can commit the response with the protocol's own content-
-  // free `ping` event while the reasoning buffer is still filling, without
-  // sending message_start early.
-  let headersSentEarly = false;
   const sendSseHeaders = () => {
-    if (headersSentEarly) return;
+    if (res.headersSent) return;
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
     res.setHeader('X-Routed-Via', routedViaValue(route.platform, route.modelId));
     setFallbackHeaders(res, ctx.attempt, ctx.attemptLog);
-    headersSentEarly = true;
   };
-
-  // #1642: optional heartbeat for the silent reasoning window. The Anthropic
-  // streaming protocol carries a native ping event, so no fake frame is
-  // needed. Once it fires the attempt is committed to the wire and can no
-  // longer fail over invisibly — that is the trade STREAM_KEEPALIVE_MS opts
-  // into (off by default).
-  let streamSettled = false;
-  const keepaliveStop = startStreamKeepalive(streamKeepaliveMs(),
-    () => streamSettled,
-    () => {
-      sendSseHeaders();
-      // Bytes on the wire = the response can no longer fail over invisibly;
-      // stop the retry budget from cancelling it.
-      ctx.disarmHedge();
-      writeSse(res, 'ping', { type: 'ping' });
-    });
 
   // Reasoning output (delta.reasoning_content from providers / the <think>
   // extractor, delta.reasoning from Ollama-style upstreams) is buffered and
@@ -1224,29 +1270,12 @@ async function streamCompletion(
       if (choice.finish_reason) upstreamFinish = choice.finish_reason;
 
       for (const tc of choice.delta?.tool_calls ?? []) {
-        let idx: number = (tc as any).index;
-        if (typeof idx !== 'number') {
-          // #2117: some relays omit `index`. A new id starts a new call; no id
-          // (or the same id) continues the latest one. Merging them all into
-          // slot 0 glued parallel calls' arguments into invalid JSON.
-          const known = tc.id ? [...toolAcc.entries()].find(([, a]) => a.id === tc.id) : undefined;
-          const last = toolAcc.size > 0 ? Math.max(...toolAcc.keys()) : 0;
-          const lastId = toolAcc.get(last)?.id;
-          idx = known ? known[0] : (tc.id && lastId && lastId !== tc.id ? last + 1 : last);
-        }
-        if (!toolAcc.has(idx)) toolAcc.set(idx, { id: undefined, name: '', args: '' });
-        const acc = toolAcc.get(idx)!;
-        if (tc.id && !acc.id) acc.id = tc.id;
-        if (tc.function?.name) {
-          // #2117: some relays repeat the full name on every delta; appending
-          // turned "Write" into "WriteWrite", a tool Claude Code does not have.
-          const joined = acc.name + tc.function.name;
-          acc.name = toolNames.has(acc.name) && !toolNames.has(joined) ? acc.name : joined;
-        }
-        if (tc.function?.arguments) acc.args += tc.function.arguments;
+        // #2117: relays that omit `index` or repeat the full name on every
+        // delta are handled by the accumulator too.
+        const acc = toolAcc.add(tc);
         const thoughtSignature = (tc as any).thought_signature ?? (tc as any).thoughtSignature;
-        if (typeof thoughtSignature === 'string' && thoughtSignature.length > 0 && !acc.thought_signature) {
-          acc.thought_signature = thoughtSignature;
+        if (typeof thoughtSignature === 'string' && thoughtSignature.length > 0 && !thoughtSignatures.has(acc)) {
+          thoughtSignatures.set(acc, thoughtSignature);
         }
       }
 
@@ -1287,13 +1316,12 @@ async function streamCompletion(
     // the request schemas, drop any that still aren't valid JSON.
     const schemas = toolSchemaMap(ctx.tools);
     let synthetic = 0;
-    const completedCalls: Array<{ id: string; name: string; arguments: string; thought_signature?: string }> = [...toolAcc.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([, acc]) => ({
+    const completedCalls: Array<{ id: string; name: string; arguments: string; thought_signature?: string }> = toolAcc.entries()
+      .map(acc => ({
         id: acc.id && acc.id.length > 0 ? acc.id : `toolu_${crypto.randomBytes(8).toString('hex')}_${++synthetic}`,
         name: acc.name,
         arguments: repairToolArguments(acc.args || '{}', schemas.get(acc.name)),
-        ...(acc.thought_signature ? { thought_signature: acc.thought_signature } : {}),
+        ...(thoughtSignatures.has(acc) ? { thought_signature: thoughtSignatures.get(acc) } : {}),
       }))
       .filter(c => { try { JSON.parse(c.arguments); return c.name.length > 0; } catch { return false; } });
 
@@ -1429,10 +1457,10 @@ async function streamCompletion(
     // stops the ladder without benching or an error log row (the socket is
     // gone; nothing to render).
     if (isClientAbortError(err)) throw err;
-    // messageStarted = real content went out. headersSentEarly also counts: a
-    // #1642 keep-alive ping flushed the SSE headers, so this attempt is on the
-    // wire and can no longer fail over invisibly.
-    if (messageStarted || headersSentEarly) {
+    // messageStarted = real message_start went out. If only early keep-alive
+    // headers + ping events went out, throw so the outer loop can still fail
+    // over to the next provider on the same open SSE stream (#2217).
+    if (messageStarted) {
       // Real payload already reached the client — finish the SSE response
       // honestly instead of leaving Claude Code hanging, and stop the retry loop.
       writeSse(res, 'error', { type: 'error', error: { type: 'api_error', message: `Provider error (${route.displayName}): stream interrupted` } });
@@ -1440,13 +1468,8 @@ async function streamCompletion(
       logRequest(route.platform, route.modelId, route.keyId, 'error', ctx.estimatedInputTokens, outputChars, Date.now() - ctx.start, sanitizeProviderErrorMessage(err.message), null, ctx.pinnedModelId, null, 'http', failureAttributionFor(err));
       throw new StreamAlreadyStarted();
     }
-    // Headers never sent — bubble to the outer loop for failover.
+    // No message_start sent yet — bubble to the outer loop for failover.
     throw err;
-  } finally {
-    // #1642: this attempt is over whichever path it left by — the keep-alive
-    // interval must not outlive it.
-    streamSettled = true;
-    keepaliveStop();
   }
 }
 

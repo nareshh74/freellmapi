@@ -104,6 +104,8 @@ function claude(ctx: GenerateContext): Generation {
 }
 
 function codex(ctx: GenerateContext): Generation {
+  const codexHome = ctx.codexHome ? path.resolve(ctx.codexHome) : path.join(ctx.homeDir, '.codex');
+  const envPath = path.join(codexHome, '.env');
   const model = primaryModel(ctx.models, ctx.requestedModelId);
   const compact = Math.max(16_000, Math.floor(contextWindow(model) * 0.9));
   const providerTable = [
@@ -142,13 +144,24 @@ function codex(ctx: GenerateContext): Generation {
     ];
   return {
     files: [{
-      path: path.join(ctx.homeDir, '.codex', 'config.toml'),
+      path: path.join(codexHome, 'config.toml'),
       format: 'toml',
       content: content.join('\n'),
+    },
+    // `env_key` makes Codex fail with "Missing environment variable:
+    // `FREELLMAPI_API_KEY`" whenever the variable is not exported — always the
+    // case for the ChatGPT/Codex desktop app and IDE extensions, which never see
+    // shell exports. Codex loads $CODEX_HOME/.env (~/.codex/.env) at startup
+    // before resolving `env_key`, so the key lives there, out of config.toml.
+    {
+      path: envPath,
+      format: 'env',
+      sensitive: true,
+      content: `FREELLMAPI_API_KEY=${ctx.apiKey}\n`,
     }],
     notes: [
       ...clientNotes(ctx.detectedClient ?? detectChatGptClient()),
-      'Export FREELLMAPI_API_KEY before running codex; the key is not written to config.toml.',
+      `The key is stored in ${envPath} (file mode 0600). Codex loads it at startup; config.toml only names it via env_key.`,
       ...(ctx.profile === 'default'
         ? []
         : [`Activate this profile with: codex --profile ${ctx.profile}`]),
@@ -274,6 +287,15 @@ function aider(ctx: GenerateContext): Generation {
 // config therefore carries no `apiKey`, and an explicit `undefined` retires the
 // placeholder an earlier run wrote. The config dir follows XDG_CONFIG_HOME the
 // same way, since that is where OpenCode reads it from.
+//
+// OpenCode 2.4 moved its credentials into its own database and no longer reads
+// auth.json for a custom provider such as ours, so a key there alone left every
+// request on "Invalid API key" (field report, Dec 2026). The key therefore also
+// goes into provider.freellmapi.options.apiKey as a literal value: every
+// OpenCode version reads that field, and a literal key (unlike the old env
+// placeholder) never resolves to empty. auth.json is still written for older
+// versions and for `/connect`. Because the config now holds the key, it is
+// written as a sensitive file (0600).
 // OpenCode merges several config files, and a `provider.freellmapi.options`
 // key in any of them beats the auth.json key written below: a global
 // opencode.jsonc or config.json, or a project opencode.json in the folder
@@ -328,12 +350,13 @@ function opencode(ctx: GenerateContext): Generation {
               name: 'FreeLLMAPI',
               options: {
                 baseURL: v1Url(ctx.url),
-                apiKey: undefined,
+                apiKey: ctx.apiKey,
               },
               models: modelEntries,
             },
           },
         },
+        sensitive: true,
       },
       {
         path: path.join(dataHome, 'opencode', 'auth.json'),
@@ -350,7 +373,8 @@ function opencode(ctx: GenerateContext): Generation {
       })),
     ],
     notes: [
-      'The key is stored in OpenCode\'s auth.json, so no environment variable is needed (CLI or desktop app).',
+      'The key is stored in OpenCode\'s config and auth.json, so it works with old and new OpenCode versions (CLI or desktop app) and needs no environment variable.',
+      'If you start OpenCode inside a project folder that has its own opencode.json with a freellmapi entry, remove that entry: it overrides this setup.',
       `freellmapi/${model.id} is now the default model.`,
     ],
   };

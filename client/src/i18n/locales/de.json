@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Monatliches Token-Budget",
     "remaining": "verbleibend",
     "used": "verwendet",
-    "usedScopeHint": "Nur Chat-Anfragen, seit Beginn dieses Kalendermonats, über alle Modelle der aktiven Kette summiert – benutzerdefinierte Endpunkte eingeschlossen. Datenverkehr, den Sie außerhalb von FreeLLMAPI an einen Anbieter senden, wird nicht gezählt.",
+    "usedScopeHint": "Chat-Anfragen seit Beginn dieses Kalendermonats, nur für Modelle mit veröffentlichtem Monatskontingent. Alle Modelle zusammen haben {total} verbraucht. Datenverkehr, den Sie außerhalb von FreeLLMAPI an einen Anbieter senden, wird nicht gezählt.",
     "legendRemainingTitle": "Verbleibend / Monatsbudget von {name} ({platform})",
     "noPublishedQuota": "+{count} ohne veröffentlichtes Kontingent",
     "noPublishedQuotaTitle": "Für diese Modelle ist kein monatliches Token-Budget dokumentiert, daher gibt es keinen Restwert anzuzeigen.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Version {version} ist bereit zur Installation",
     "releaseNotes": "Versionshinweise",
     "tryAgain": "Erneut versuchen",
-    "offline": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+    "offline": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "storeTitle": "Updates kommen aus dem Microsoft Store",
+    "storeDetail": "Verwenden Sie nicht das Setup (.exe). Es installiert eine zweite App mit eigenen Daten.",
+    "openStore": "Store öffnen"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value} % sicher",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Beispielanfrage"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 Schlüssel ist wegen kostenloser Limits pausiert. Er ist um {time} wieder bereit.",
+    "manyWithTime": "{count} Schlüssel sind wegen kostenloser Limits pausiert. Sie sind um {time} wieder bereit.",
+    "manyFirstWithTime": "{count} Schlüssel sind wegen kostenloser Limits pausiert. Der erste ist um {time} wieder bereit.",
+    "oneNoTime": "1 Schlüssel ist wegen kostenloser Limits pausiert. Er wird automatisch wieder bereit.",
+    "manyNoTime": "{count} Schlüssel sind wegen kostenloser Limits pausiert. Sie werden automatisch wieder bereit.",
+    "allNoCountWithTime": "Ihre Schlüssel sind wegen kostenloser Limits pausiert. Der erste ist um {time} wieder bereit.",
+    "allNoCount": "Ihre Schlüssel sind wegen kostenloser Limits pausiert. Sie werden automatisch wieder bereit.",
+    "addMoreProviders": "Weitere Anbieter hinzufügen",
+    "moreProvidersHint": "Mehr Anbieter bedeuten weniger Pausen.",
+    "tryAdding": "Gute kostenlose Optionen:",
+    "keyPausedUntil": "Pausiert bis {time}",
+    "keyPaused": "Wegen kostenloser Limits pausiert",
+    "groupPaused": "{count} pausiert"
   }
 }

@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ወርሃዊ ማስመሰያ በጀት",
     "remaining": "የቀረው",
     "used": "ጥቅም ላይ ውሏል",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ከዚህ የቀን መቁጠሪያ ወር መጀመሪያ ጀምሮ ያሉ የውይይት ጥያቄዎች፣ የታተመ ወርሃዊ ኮታ ባላቸው ሞዴሎች ላይ ብቻ። ሁሉም ሞዴሎች በአንድ ላይ {total} ተጠቅመዋል። ከFreeLLMAPI ውጭ ወደ አቅራቢ የሚልኩት ትራፊክ አይቆጠርም።",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "ስሪት {version} ለመጫን ዝግጁ ነው",
     "releaseNotes": "የልቀት ማስታወሻዎች",
     "tryAgain": "እንደገና ሞክር",
-    "offline": "የበይነመረብ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።"
+    "offline": "የበይነመረብ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
+    "storeTitle": "ዝማኔዎች ከ Microsoft Store ይመጣሉ",
+    "storeDetail": "የማዋቀሪያውን .exe አይጠቀሙ። የተለየ ውሂብ ያለው ሁለተኛ መተግበሪያ ይጭናል።",
+    "openStore": "Store ክፈት"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% እርግጠኛ",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "የጥያቄ ምሳሌ"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 ቁልፍ በነጻ ገደብ ምክንያት ለጊዜው ቆሟል። በ {time} ይመለሳል።",
+    "manyWithTime": "{count} ቁልፎች በነጻ ገደብ ምክንያት ለጊዜው ቆመዋል። በ {time} ይመለሳሉ።",
+    "manyFirstWithTime": "{count} ቁልፎች በነጻ ገደብ ምክንያት ለጊዜው ቆመዋል። የመጀመሪያው በ {time} ይመለሳል።",
+    "oneNoTime": "1 ቁልፍ በነጻ ገደብ ምክንያት ለጊዜው ቆሟል። በራሱ ይመለሳል።",
+    "manyNoTime": "{count} ቁልፎች በነጻ ገደብ ምክንያት ለጊዜው ቆመዋል። በራሳቸው ይመለሳሉ።",
+    "allNoCountWithTime": "ቁልፎችዎ በነጻ ገደብ ምክንያት ለጊዜው ቆመዋል። የመጀመሪያው በ {time} ይመለሳል።",
+    "allNoCount": "ቁልፎችዎ በነጻ ገደብ ምክንያት ለጊዜው ቆመዋል። በራሳቸው ይመለሳሉ።",
+    "addMoreProviders": "ተጨማሪ አቅራቢዎችን ያክሉ",
+    "moreProvidersHint": "ተጨማሪ አቅራቢዎች ማለት ያነሱ መቆሞች ናቸው።",
+    "tryAdding": "ጥሩ ነጻ አማራጮች:",
+    "keyPausedUntil": "እስከ {time} ቆሟል",
+    "keyPaused": "በነጻ ገደብ ቆሟል",
+    "groupPaused": "{count} ቆመዋል"
   }
 }

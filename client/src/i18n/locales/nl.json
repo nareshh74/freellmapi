@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Maandelijks tokenbudget",
     "remaining": "Overblijft",
     "used": "Gebruikt",
-    "usedScopeHint": "Alleen chatverzoeken, vanaf het begin van deze kalendermaand, opgeteld over alle modellen in de actieve keten — aangepaste endpoints inbegrepen. Verkeer dat je buiten FreeLLMAPI om naar een provider stuurt, telt niet mee.",
+    "usedScopeHint": "Chatverzoeken sinds het begin van deze kalendermaand, alleen op modellen met een gepubliceerd maandquotum. Alle modellen samen gebruikten {total}. Verkeer dat u buiten FreeLLMAPI naar een provider stuurt, wordt niet meegeteld.",
     "legendRemainingTitle": "Resterend / maandbudget voor {name} ({platform})",
     "noPublishedQuota": "+{count} zonder gepubliceerd quotum",
     "noPublishedQuotaTitle": "Voor deze modellen is geen maandelijks tokenbudget gedocumenteerd, dus er is geen resterend bedrag te tonen.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Versie {version} is klaar om te installeren",
     "releaseNotes": "Release-opmerkingen",
     "tryAgain": "Opnieuw proberen",
-    "offline": "Controleer je internetverbinding en probeer het opnieuw."
+    "offline": "Controleer je internetverbinding en probeer het opnieuw.",
+    "storeTitle": "Updates komen uit de Microsoft Store",
+    "storeDetail": "Gebruik de setup-.exe niet. Die installeert een tweede app met aparte gegevens.",
+    "openStore": "Store openen"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% zeker",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Voorbeeldverzoek"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 sleutel is gepauzeerd door gratis limieten. Deze is om {time} terug.",
+    "manyWithTime": "{count} sleutels zijn gepauzeerd door gratis limieten. Ze zijn om {time} terug.",
+    "manyFirstWithTime": "{count} sleutels zijn gepauzeerd door gratis limieten. De eerste is om {time} terug.",
+    "oneNoTime": "1 sleutel is gepauzeerd door gratis limieten. Deze komt vanzelf terug.",
+    "manyNoTime": "{count} sleutels zijn gepauzeerd door gratis limieten. Ze komen vanzelf terug.",
+    "allNoCountWithTime": "Uw sleutels zijn gepauzeerd door gratis limieten. De eerste is om {time} terug.",
+    "allNoCount": "Uw sleutels zijn gepauzeerd door gratis limieten. Ze komen vanzelf terug.",
+    "addMoreProviders": "Meer providers toevoegen",
+    "moreProvidersHint": "Meer providers betekenen minder pauzes.",
+    "tryAdding": "Goede gratis opties:",
+    "keyPausedUntil": "Gepauzeerd tot {time}",
+    "keyPaused": "Gepauzeerd door gratis limieten",
+    "groupPaused": "{count} gepauzeerd"
   }
 }

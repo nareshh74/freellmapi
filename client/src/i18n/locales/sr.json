@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Месечни буџет токена",
     "remaining": "преосталих",
     "used": "коришћени",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Захтеви за ћаскање од почетка овог календарског месеца, само за моделе са објављеном месечном квотом. Сви модели заједно потрошили су {total}. Саобраћај који шаљете добављачу ван FreeLLMAPI-ја се не рачуна.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Верзија {version} је спремна за инсталацију",
     "releaseNotes": "Белешке о издању",
     "tryAgain": "Покушај поново",
-    "offline": "Проверите интернет везу и покушајте поново."
+    "offline": "Проверите интернет везу и покушајте поново.",
+    "storeTitle": "Ажурирања стижу из Microsoft Store продавнице",
+    "storeDetail": "Не користите инсталациони .exe. Он инсталира другу апликацију са одвојеним подацима.",
+    "openStore": "Отвори Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Сигурност {value}%",
     "tryServedBy": "{model} · {latency} мс",
     "exampleTitle": "Пример захтева"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 кључ је паузиран због бесплатних ограничења. Враћа се у {time}.",
+    "manyWithTime": "{count} кључева је паузирано због бесплатних ограничења. Враћају се у {time}.",
+    "manyFirstWithTime": "{count} кључева је паузирано због бесплатних ограничења. Први се враћа у {time}.",
+    "oneNoTime": "1 кључ је паузиран због бесплатних ограничења. Вратиће се сам.",
+    "manyNoTime": "{count} кључева је паузирано због бесплатних ограничења. Вратиће се сами.",
+    "allNoCountWithTime": "Ваши кључеви су паузирани због бесплатних ограничења. Први се враћа у {time}.",
+    "allNoCount": "Ваши кључеви су паузирани због бесплатних ограничења. Вратиће се сами.",
+    "addMoreProviders": "Додај више провајдера",
+    "moreProvidersHint": "Више провајдера значи мање пауза.",
+    "tryAdding": "Добре бесплатне опције:",
+    "keyPausedUntil": "Паузирано до {time}",
+    "keyPaused": "Паузирано због ограничења",
+    "groupPaused": "{count} паузирано"
   }
 }

@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Månedligt token-budget",
     "remaining": "Resten",
     "used": "Brugt",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Chatforespørgsler siden starten af denne kalendermåned, kun på modeller med en offentliggjort månedlig kvote. Alle modeller tilsammen brugte {total}. Trafik, du sender til en udbyder uden om FreeLLMAPI, tælles ikke med.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Version {version} er klar til installation",
     "releaseNotes": "Udgivelsesnoter",
     "tryAgain": "Prøv igen",
-    "offline": "Tjek din internetforbindelse, og prøv igen."
+    "offline": "Tjek din internetforbindelse, og prøv igen.",
+    "storeTitle": "Opdateringer kommer fra Microsoft Store",
+    "storeDetail": "Brug ikke installationsfilen .exe. Den installerer en app nummer to med separate data.",
+    "openStore": "Åbn Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value} % sikker",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Eksempel på anmodning"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 nøgle er sat på pause af gratisgrænser. Den er tilbage kl. {time}.",
+    "manyWithTime": "{count} nøgler er sat på pause af gratisgrænser. De er tilbage kl. {time}.",
+    "manyFirstWithTime": "{count} nøgler er sat på pause af gratisgrænser. Den første er tilbage kl. {time}.",
+    "oneNoTime": "1 nøgle er sat på pause af gratisgrænser. Den kommer tilbage af sig selv.",
+    "manyNoTime": "{count} nøgler er sat på pause af gratisgrænser. De kommer tilbage af sig selv.",
+    "allNoCountWithTime": "Dine nøgler er sat på pause af gratisgrænser. Den første er tilbage kl. {time}.",
+    "allNoCount": "Dine nøgler er sat på pause af gratisgrænser. De kommer tilbage af sig selv.",
+    "addMoreProviders": "Tilføj flere udbydere",
+    "moreProvidersHint": "Flere udbydere giver færre pauser.",
+    "tryAdding": "Gode gratis muligheder:",
+    "keyPausedUntil": "På pause til {time}",
+    "keyPaused": "På pause af gratisgrænser",
+    "groupPaused": "{count} på pause"
   }
 }

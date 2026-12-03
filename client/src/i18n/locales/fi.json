@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Kuukausittainen token-budjetti",
     "remaining": "jäljelle jääminen",
     "used": "käytetty",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Chat-pyynnöt tämän kalenterikuukauden alusta, vain malleissa, joilla on julkaistu kuukausikiintiö. Kaikki mallit yhteensä käyttivät {total}. Liikennettä, jonka lähetät palveluntarjoajalle FreeLLMAPI:n ulkopuolella, ei lasketa.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Versio {version} on valmis asennettavaksi",
     "releaseNotes": "Julkaisutiedot",
     "tryAgain": "Yritä uudelleen",
-    "offline": "Tarkista internetyhteys ja yritä uudelleen."
+    "offline": "Tarkista internetyhteys ja yritä uudelleen.",
+    "storeTitle": "Päivitykset tulevat Microsoft Storesta",
+    "storeDetail": "Älä käytä asennusohjelmaa .exe. Se asentaa toisen sovelluksen, jolla on erilliset tiedot.",
+    "openStore": "Avaa Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value} % varma",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Esimerkkipyyntö"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 avain on tauolla ilmaisen kiintiön vuoksi. Se palaa klo {time}.",
+    "manyWithTime": "{count} avainta on tauolla ilmaisen kiintiön vuoksi. Ne palaavat klo {time}.",
+    "manyFirstWithTime": "{count} avainta on tauolla ilmaisen kiintiön vuoksi. Ensimmäinen palaa klo {time}.",
+    "oneNoTime": "1 avain on tauolla ilmaisen kiintiön vuoksi. Se palaa automaattisesti.",
+    "manyNoTime": "{count} avainta on tauolla ilmaisen kiintiön vuoksi. Ne palaavat automaattisesti.",
+    "allNoCountWithTime": "Avaimesi ovat tauolla ilmaisen kiintiön vuoksi. Ensimmäinen palaa klo {time}.",
+    "allNoCount": "Avaimesi ovat tauolla ilmaisen kiintiön vuoksi. Ne palaavat automaattisesti.",
+    "addMoreProviders": "Lisää palveluntarjoajia",
+    "moreProvidersHint": "Enemmän tarjoajia tarkoittaa vähemmän taukoja.",
+    "tryAdding": "Hyviä ilmaisia vaihtoehtoja:",
+    "keyPausedUntil": "Tauolla klo {time} asti",
+    "keyPaused": "Tauolla kiintiön vuoksi",
+    "groupPaused": "{count} tauolla"
   }
 }

@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Aylıq token büdcəsi",
     "remaining": "Qalan",
     "used": "İstifadə olunmuş",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Bu təqvim ayının əvvəlindən bəri söhbət sorğuları, yalnız dərc olunmuş aylıq kvotası olan modellərdə. Bütün modellər birlikdə {total} istifadə edib. FreeLLMAPI xaricində provayderə göndərdiyiniz trafik sayılmır.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "{version} versiyası quraşdırmağa hazırdır",
     "releaseNotes": "Buraxılış qeydləri",
     "tryAgain": "Yenidən cəhd et",
-    "offline": "İnternet bağlantınızı yoxlayın və yenidən cəhd edin."
+    "offline": "İnternet bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "storeTitle": "Yeniləmələr Microsoft Store-dan gəlir",
+    "storeDetail": "Quraşdırma .exe faylından istifadə etməyin. O, ayrı məlumatlı ikinci tətbiq quraşdırır.",
+    "openStore": "Store-u aç"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% əmin",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Nümunə sorğu"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 açar pulsuz limitlərə görə dayandırılıb. {time} vaxtında geri qayıdır.",
+    "manyWithTime": "{count} açar pulsuz limitlərə görə dayandırılıb. {time} vaxtında geri qayıdır.",
+    "manyFirstWithTime": "{count} açar pulsuz limitlərə görə dayandırılıb. Birincisi {time} vaxtında geri qayıdır.",
+    "oneNoTime": "1 açar pulsuz limitlərə görə dayandırılıb. Özü geri qayıdacaq.",
+    "manyNoTime": "{count} açar pulsuz limitlərə görə dayandırılıb. Özləri geri qayıdacaq.",
+    "allNoCountWithTime": "Açarlarınız pulsuz limitlərə görə dayandırılıb. Birincisi {time} vaxtında geri qayıdır.",
+    "allNoCount": "Açarlarınız pulsuz limitlərə görə dayandırılıb. Özləri geri qayıdacaq.",
+    "addMoreProviders": "Daha çox provayder əlavə et",
+    "moreProvidersHint": "Daha çox provayder daha az fasilə deməkdir.",
+    "tryAdding": "Yaxşı pulsuz seçimlər:",
+    "keyPausedUntil": "{time} tarixinədək fasilədə",
+    "keyPaused": "Pulsuz limitə görə fasilədə",
+    "groupPaused": "{count} fasilədə"
   }
 }

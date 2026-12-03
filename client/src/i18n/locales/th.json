@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "งบประมาณโทเค็นรายเดือน",
     "remaining": "ที่เหลืออยู่",
     "used": "ใช้แล้ว",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "คำขอแชตตั้งแต่ต้นเดือนปฏิทินนี้ เฉพาะโมเดลที่มีโควตารายเดือนที่เผยแพร่ ทุกโมเดลรวมกันใช้ไป {total} ทราฟฟิกที่คุณส่งไปยังผู้ให้บริการนอก FreeLLMAPI จะไม่ถูกนับ",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "เวอร์ชัน {version} พร้อมติดตั้งแล้ว",
     "releaseNotes": "บันทึกประจำรุ่น",
     "tryAgain": "ลองอีกครั้ง",
-    "offline": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"
+    "offline": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
+    "storeTitle": "อัปเดตมาจาก Microsoft Store",
+    "storeDetail": "อย่าใช้ไฟล์ติดตั้ง .exe เพราะจะติดตั้งแอปตัวที่สองที่มีข้อมูลแยกกัน",
+    "openStore": "เปิด Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "มั่นใจ {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "ตัวอย่างคำขอ"
+  },
+  "pausedKeys": {
+    "oneWithTime": "คีย์ 1 รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เวลา {time}",
+    "manyWithTime": "คีย์ {count} รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เวลา {time}",
+    "manyFirstWithTime": "คีย์ {count} รายการหยุดชั่วคราวตามขีดจำกัดฟรี คีย์แรกจะกลับมาใช้งานได้เวลา {time}",
+    "oneNoTime": "คีย์ 1 รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เอง",
+    "manyNoTime": "คีย์ {count} รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เอง",
+    "allNoCountWithTime": "คีย์ของคุณหยุดชั่วคราวตามขีดจำกัดฟรี คีย์แรกจะกลับมาใช้งานได้เวลา {time}",
+    "allNoCount": "คีย์ของคุณหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เอง",
+    "addMoreProviders": "เพิ่มผู้ให้บริการ",
+    "moreProvidersHint": "มีผู้ให้บริการมากขึ้นจะหยุดชั่วคราวน้อยลง",
+    "tryAdding": "ตัวเลือกฟรีที่น่าใช้:",
+    "keyPausedUntil": "หยุดชั่วคราวถึง {time}",
+    "keyPaused": "หยุดชั่วคราวตามขีดจำกัดฟรี",
+    "groupPaused": "หยุดชั่วคราว {count}"
   }
 }

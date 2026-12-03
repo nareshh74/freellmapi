@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ყოველთვიური სიმბოლური ბიუჯეტი",
     "remaining": "დარჩენილი",
     "used": "გამოყენებულია",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ჩატის მოთხოვნები ამ კალენდარული თვის დასაწყისიდან, მხოლოდ გამოქვეყნებული თვიური კვოტის მქონე მოდელებზე. ყველა მოდელმა ერთად გამოიყენა {total}. FreeLLMAPI-ის გარეთ პროვაიდერთან გაგზავნილი ტრაფიკი არ ითვლება.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "ვერსია {version} მზადაა დასაყენებლად",
     "releaseNotes": "გამოშვების შენიშვნები",
     "tryAgain": "ხელახლა ცდა",
-    "offline": "შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა."
+    "offline": "შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა.",
+    "storeTitle": "განახლებები მოდის Microsoft Store-დან",
+    "storeDetail": "ნუ გამოიყენებთ ინსტალერს .exe. ის აყენებს მეორე აპს ცალკე მონაცემებით.",
+    "openStore": "Store-ის გახსნა"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "{value}% დარწმუნებით",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "მოთხოვნის მაგალითი"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 გასაღები შეჩერებულია უფასო ლიმიტების გამო. დაბრუნდება {time}-ზე.",
+    "manyWithTime": "{count} გასაღები შეჩერებულია უფასო ლიმიტების გამო. დაბრუნდება {time}-ზე.",
+    "manyFirstWithTime": "{count} გასაღები შეჩერებულია უფასო ლიმიტების გამო. პირველი დაბრუნდება {time}-ზე.",
+    "oneNoTime": "1 გასაღები შეჩერებულია უფასო ლიმიტების გამო. ავტომატურად დაბრუნდება.",
+    "manyNoTime": "{count} გასაღები შეჩერებულია უფასო ლიმიტების გამო. ავტომატურად დაბრუნდება.",
+    "allNoCountWithTime": "თქვენი გასაღებები შეჩერებულია უფასო ლიმიტების გამო. პირველი დაბრუნდება {time}-ზე.",
+    "allNoCount": "თქვენი გასაღებები შეჩერებულია უფასო ლიმიტების გამო. ავტომატურად დაბრუნდება.",
+    "addMoreProviders": "დაამატეთ მეტი პროვაიდერი",
+    "moreProvidersHint": "მეტი პროვაიდერი ნიშნავს ნაკლებ შეჩერებას.",
+    "tryAdding": "კარგი უფასო არჩევანი:",
+    "keyPausedUntil": "შეჩერებულია {time}-მდე",
+    "keyPaused": "შეჩერებულია ლიმიტის გამო",
+    "groupPaused": "{count} შეჩერებული"
   }
 }

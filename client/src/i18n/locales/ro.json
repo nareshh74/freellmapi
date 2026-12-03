@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Buget lunar pentru tokenuri",
     "remaining": "rămas",
     "used": "Utilizare",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Cereri de chat de la începutul acestei luni calendaristice, doar pentru modelele cu o cotă lunară publicată. Toate modelele împreună au folosit {total}. Traficul pe care îl trimiteți unui furnizor în afara FreeLLMAPI nu este numărat.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Versiunea {version} este gata de instalare",
     "releaseNotes": "Note de lansare",
     "tryAgain": "Încearcă din nou",
-    "offline": "Verifică conexiunea la internet și încearcă din nou."
+    "offline": "Verifică conexiunea la internet și încearcă din nou.",
+    "storeTitle": "Actualizările vin din Microsoft Store",
+    "storeDetail": "Nu folosiți programul de instalare .exe. Acesta instalează a doua aplicație, cu date separate.",
+    "openStore": "Deschide Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Încredere {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Exemplu de cerere"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 cheie este în pauză din cauza limitelor gratuite. Revine la {time}.",
+    "manyWithTime": "{count} chei sunt în pauză din cauza limitelor gratuite. Revin la {time}.",
+    "manyFirstWithTime": "{count} chei sunt în pauză din cauza limitelor gratuite. Prima revine la {time}.",
+    "oneNoTime": "1 cheie este în pauză din cauza limitelor gratuite. Va reveni singură.",
+    "manyNoTime": "{count} chei sunt în pauză din cauza limitelor gratuite. Vor reveni singure.",
+    "allNoCountWithTime": "Cheile tale sunt în pauză din cauza limitelor gratuite. Prima revine la {time}.",
+    "allNoCount": "Cheile tale sunt în pauză din cauza limitelor gratuite. Vor reveni singure.",
+    "addMoreProviders": "Adaugă mai mulți furnizori",
+    "moreProvidersHint": "Mai mulți furnizori înseamnă mai puține pauze.",
+    "tryAdding": "Opțiuni gratuite bune:",
+    "keyPausedUntil": "În pauză până la {time}",
+    "keyPaused": "În pauză (limite gratuite)",
+    "groupPaused": "{count} în pauză"
   }
 }

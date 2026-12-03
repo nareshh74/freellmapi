@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Bajeti ya tokeni ya kila mwezi",
     "remaining": "iliyobaki",
     "used": "kutumika",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Maombi ya gumzo tangu mwanzo wa mwezi huu wa kalenda, kwenye miundo yenye mgao wa kila mwezi uliochapishwa pekee. Miundo yote kwa pamoja ilitumia {total}. Trafiki unayotuma kwa mtoa huduma nje ya FreeLLMAPI haihesabiwi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -1344,7 +1344,10 @@
     "versionReady": "Toleo {version} liko tayari kusakinishwa",
     "releaseNotes": "Maelezo ya toleo",
     "tryAgain": "Jaribu tena",
-    "offline": "Kagua muunganisho wako wa intaneti kisha ujaribu tena."
+    "offline": "Kagua muunganisho wako wa intaneti kisha ujaribu tena.",
+    "storeTitle": "Masasisho yanatoka Microsoft Store",
+    "storeDetail": "Usitumie setup .exe. Inasakinisha programu ya pili yenye data tofauti.",
+    "openStore": "Fungua Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1413,20 @@
     "tryConfidence": "Uhakika wa {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Mfano wa ombi"
+  },
+  "pausedKeys": {
+    "oneWithTime": "Ufunguo 1 umesimamishwa kwa sababu ya kikomo cha bure. Utarudi saa {time}.",
+    "manyWithTime": "Funguo {count} zimesimamishwa kwa sababu ya kikomo cha bure. Zitarudi saa {time}.",
+    "manyFirstWithTime": "Funguo {count} zimesimamishwa kwa sababu ya kikomo cha bure. Ya kwanza itarudi saa {time}.",
+    "oneNoTime": "Ufunguo 1 umesimamishwa kwa sababu ya kikomo cha bure. Utarudi wenyewe.",
+    "manyNoTime": "Funguo {count} zimesimamishwa kwa sababu ya kikomo cha bure. Zitarudi zenyewe.",
+    "allNoCountWithTime": "Funguo zako zimesimamishwa kwa sababu ya kikomo cha bure. Ya kwanza itarudi saa {time}.",
+    "allNoCount": "Funguo zako zimesimamishwa kwa sababu ya kikomo cha bure. Zitarudi zenyewe.",
+    "addMoreProviders": "Ongeza watoa huduma zaidi",
+    "moreProvidersHint": "Watoa huduma wengi humaanisha kusimama kidogo.",
+    "tryAdding": "Chaguo nzuri za bure:",
+    "keyPausedUntil": "Imesimama hadi {time}",
+    "keyPaused": "Imesimama kwa kikomo cha bure",
+    "groupPaused": "{count} zimesimama"
   }
 }
